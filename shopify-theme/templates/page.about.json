@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "about_hero": {
+      "type": "about-hero",
+      "settings": {
+        "subtitle": "The Artist",
+        "heading": "Hello, I'm Lua Mae",
+        "text": "<p>I'm a jewelry artist and maker, creating handcrafted pieces from my studio. What started as a love for working with my hands has grown into a passion for designing jewelry that feels personal, meaningful, and made to last.</p><p>Every piece I create begins as an idea — often inspired by nature, organic forms, and the beauty found in imperfection. I work primarily with gold-filled and sterling silver wire, hand-forming and hammering each element to give it character and life.</p><p>I believe jewelry should tell a story. Whether it's a gift for someone you love, a treat for yourself, or a custom piece that marks a special moment — I pour intention and care into every step of the process.</p>"
+      }
+    },
+    "values": {
+      "type": "about-values",
+      "settings": {
+        "subtitle": "What I Believe In",
+        "heading": "My Craft, My Values"
+      },
+      "blocks": {
+        "v1": {
+          "type": "value",
+          "settings": {
+            "title": "Handmade with Intention",
+            "text": "Every piece is made by hand in my studio. No mass production, no shortcuts — just careful, thoughtful craftsmanship from start to finish."
+          }
+        },
+        "v2": {
+          "type": "value",
+          "settings": {
+            "title": "Quality Materials",
+            "text": "I use high-quality gold-filled wire, sterling silver, and ethically sourced gemstones to ensure pieces that look beautiful and stand the test of time."
+          }
+        },
+        "v3": {
+          "type": "value",
+          "settings": {
+            "title": "One of a Kind",
+            "text": "Because each piece is handmade, no two are exactly alike. The slight variations are what make your jewelry uniquely yours."
+          }
+        }
+      },
+      "block_order": ["v1", "v2", "v3"]
+    },
+    "cta": {
+      "type": "gift-card-cta",
+      "settings": {
+        "subtitle": "Let's Create Together",
+        "heading": "Have Something in Mind?",
+        "text": "I love collaborating on custom pieces. Tell me your vision and let's bring it to life.",
+        "button_label": "Get in Touch",
+        "button_url": "/pages/contact"
+      }
+    }
+  },
+  "order": ["about_hero", "values", "cta"]
+}

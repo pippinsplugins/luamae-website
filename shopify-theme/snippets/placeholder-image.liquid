@@ -1,0 +1,20 @@
+{%- comment -%}
+  Renders a styled placeholder for missing images.
+  Accepts:
+  - aspect: {String} Aspect ratio (default: '1/1'). Options: '1/1', '3/4', '4/3', '16/9'
+  - label: {String} Optional label text
+{%- endcomment -%}
+
+{%- assign ph_aspect = aspect | default: '1/1' -%}
+{%- assign ph_label = label | default: '' -%}
+
+<div class="placeholder-image" style="aspect-ratio: {{ ph_aspect }}; background: #f3f0eb; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.3;">
+    <rect x="4" y="8" width="40" height="32" rx="2" stroke="#b8956a" stroke-width="1.5"/>
+    <circle cx="16" cy="20" r="4" stroke="#b8956a" stroke-width="1.5"/>
+    <path d="M4 32l12-10 8 6 8-6 12 10" stroke="#b8956a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  {%- if ph_label != blank -%}
+    <span style="margin-top: 8px; font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: #b8956a; opacity: 0.5;">{{ ph_label }}</span>
+  {%- endif -%}
+</div>

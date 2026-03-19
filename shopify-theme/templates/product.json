@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "subtitle": "More to Love",
+        "heading": "You May Also Like",
+        "limit": 3
+      }
+    }
+  },
+  "order": ["main", "recommendations"]
+}

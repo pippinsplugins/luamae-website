@@ -1,0 +1,155 @@
+<section class="contact-section" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Info Side -->
+      <div class="contact-info">
+        {%- if section.settings.subtitle != blank -%}
+          <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+        <h1>{{ section.settings.heading }}</h1>
+        {%- if section.settings.text != blank -%}
+          <p>{{ section.settings.text }}</p>
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'info_item' -%}
+            <div class="contact-detail" {{ block.shopify_attributes }}>
+              <h4>{{ block.settings.title }}</h4>
+              <p>{{ block.settings.text }}</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if section.settings.show_social -%}
+          <div class="contact-detail">
+            <h4>Follow Along</h4>
+            <div class="social-links" style="margin-top: 8px;">
+              {%- if section.settings.instagram_url != blank -%}
+                <a href="{{ section.settings.instagram_url }}" aria-label="Instagram" style="border-color: var(--color-border); color: var(--color-text-light);" target="_blank" rel="noopener">
+                  {% render 'icon-instagram' %}
+                </a>
+              {%- endif -%}
+              {%- if section.settings.facebook_url != blank -%}
+                <a href="{{ section.settings.facebook_url }}" aria-label="Facebook" style="border-color: var(--color-border); color: var(--color-text-light);" target="_blank" rel="noopener">
+                  {% render 'icon-facebook' %}
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Form Side -->
+      <div class="contact-form-wrap">
+        {%- form 'contact', class: 'contact-form' -%}
+          {%- if form.posted_successfully? -%}
+            <p style="color: var(--color-gold); margin-bottom: 24px; font-weight: 500;">Thank you for your inquiry! I'll get back to you within 2–3 business days.</p>
+          {%- endif -%}
+
+          {%- if form.errors -%}
+            <div style="color: #c0392b; margin-bottom: 24px;">
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+
+          <label for="contact-name">Your Name</label>
+          <input type="text" id="contact-name" name="contact[name]" placeholder="Full name" required>
+
+          <label for="contact-email">Email Address</label>
+          <input type="email" id="contact-email" name="contact[email]" placeholder="you@example.com" required>
+
+          <label for="contact-type">What Are You Looking For?</label>
+          <select id="contact-type" name="contact[type]">
+            <option value="" disabled selected>Select a category</option>
+            <option value="Custom Necklace">Custom Necklace</option>
+            <option value="Custom Earrings">Custom Earrings</option>
+            <option value="Custom Ring">Custom Ring</option>
+            <option value="Custom Bracelet">Custom Bracelet</option>
+            <option value="Something Else">Something Else</option>
+          </select>
+
+          <label for="contact-budget">Budget Range</label>
+          <select id="contact-budget" name="contact[budget]">
+            <option value="" disabled selected>Select a range</option>
+            <option value="Under $100">Under $100</option>
+            <option value="$100-$200">$100 – $200</option>
+            <option value="$200-$500">$200 – $500</option>
+            <option value="$500+">$500+</option>
+          </select>
+
+          <label for="contact-body">Tell Me About Your Vision</label>
+          <textarea id="contact-body" name="contact[body]" placeholder="Describe the piece you have in mind — materials, style, occasion, inspiration..." required></textarea>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
+        {%- endform -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact Form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Get in Touch"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Custom Commissions"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "Have a special piece in mind? I'd love to hear about your vision. Whether it's an engagement ring, a meaningful gift, or something uniquely you — let's create it together."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social links",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "info_item",
+      "name": "Info item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Form"
+    }
+  ]
+}
+{% endschema %}

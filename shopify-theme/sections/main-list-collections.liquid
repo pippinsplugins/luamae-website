@@ -1,0 +1,30 @@
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="categories-grid">
+      {%- for collection in collections -%}
+        {%- unless collection.handle == 'frontpage' -%}
+          <a href="{{ collection.url }}" class="category-card">
+            {%- if collection.image -%}
+              {{ collection.image | image_url: width: 800 | image_tag: alt: collection.title, loading: 'lazy' }}
+            {%- elsif collection.products.first and collection.products.first.featured_image -%}
+              {{ collection.products.first.featured_image | image_url: width: 800 | image_tag: alt: collection.title, loading: 'lazy' }}
+            {%- else -%}
+              {% render 'placeholder-image', aspect: '3/4', label: collection.title %}
+            {%- endif -%}
+            <div class="card-label">
+              <span>{{ collection.products_count }} {{ collection.products_count | pluralize: 'product', 'products' }}</span>
+              <h3>{{ collection.title }}</h3>
+            </div>
+          </a>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections List",
+  "tag": "section"
+}
+{% endschema %}

@@ -1,0 +1,44 @@
+{%- if recommendations.performed and recommendations.products_count > 0 -%}
+<section class="section" style="background-color: var(--color-bg-alt);" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="products-grid">
+      {%- for product in recommendations.products limit: section.settings.limit -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product Recommendations",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "More to Love"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You May Also Like"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    }
+  ]
+}
+{% endschema %}

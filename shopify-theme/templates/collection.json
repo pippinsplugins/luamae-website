@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "banner": {
+      "type": "hero-banner",
+      "settings": {
+        "heading": "Collection",
+        "text": "",
+        "compact": true
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 12,
+        "show_filters": true
+      },
+      "blocks": {
+        "f_necklaces": { "type": "filter_collection" },
+        "f_earrings": { "type": "filter_collection" },
+        "f_rings": { "type": "filter_collection" },
+        "f_bracelets": { "type": "filter_collection" },
+        "f_giftcards": { "type": "filter_collection" }
+      },
+      "block_order": ["f_necklaces", "f_earrings", "f_rings", "f_bracelets", "f_giftcards"]
+    }
+  },
+  "order": ["banner", "main"]
+}

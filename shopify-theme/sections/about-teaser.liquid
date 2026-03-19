@@ -1,0 +1,71 @@
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 800 | image_tag: alt: section.settings.heading, loading: 'lazy' }}
+        {%- else -%}
+          {% render 'placeholder-image', aspect: '3/4', label: 'Artist photo' %}
+        {%- endif -%}
+      </div>
+      <div class="about-text">
+        {%- if section.settings.subtitle != blank -%}
+          <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+        <h2>{{ section.settings.heading }}</h2>
+        <p>{{ section.settings.text }}</p>
+        <br>
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_url }}" class="btn btn-outline">{{ section.settings.button_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Teaser",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "The Artist"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Made by Hand, Inspired by Nature"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "Every Lua Mae piece begins as a sketch and is brought to life with careful attention to detail, quality materials, and a passion for creating something truly special."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Read My Story"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Teaser"
+    }
+  ]
+}
+{% endschema %}

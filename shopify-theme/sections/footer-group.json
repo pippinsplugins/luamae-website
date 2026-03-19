@@ -1,0 +1,28 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "tagline": "Handcrafted artisan jewelry, made with love and intention. Each piece tells a story."
+      },
+      "blocks": {
+        "shop_links": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop"
+          }
+        },
+        "more_links": {
+          "type": "link_list",
+          "settings": {
+            "heading": "More"
+          }
+        }
+      },
+      "block_order": ["shop_links", "more_links"]
+    }
+  },
+  "order": ["footer"]
+}

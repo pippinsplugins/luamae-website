@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "subtitle": "Handcrafted with Love",
+        "heading": "Artisan Jewelry for Every Story",
+        "text": "Each piece is uniquely designed and handcrafted, bringing timeless elegance to your everyday moments.",
+        "button_label": "Shop the Collection",
+        "button_url": "shopify://collections/all",
+        "compact": false
+      }
+    },
+    "categories": {
+      "type": "featured-categories",
+      "settings": {
+        "subtitle": "Explore",
+        "heading": "Shop by Category"
+      },
+      "blocks": {
+        "cat_necklaces": {
+          "type": "category",
+          "settings": { "title": "Necklaces" }
+        },
+        "cat_earrings": {
+          "type": "category",
+          "settings": { "title": "Earrings" }
+        },
+        "cat_rings": {
+          "type": "category",
+          "settings": { "title": "Rings" }
+        },
+        "cat_bracelets": {
+          "type": "category",
+          "settings": { "title": "Bracelets" }
+        }
+      },
+      "block_order": ["cat_necklaces", "cat_earrings", "cat_rings", "cat_bracelets"]
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "subtitle": "New Arrivals",
+        "heading": "Latest Creations",
+        "limit": 4
+      }
+    },
+    "about_teaser": {
+      "type": "about-teaser",
+      "settings": {
+        "subtitle": "The Artist",
+        "heading": "Made by Hand, Inspired by Nature",
+        "text": "Every Lua Mae piece begins as a sketch and is brought to life with careful attention to detail, quality materials, and a passion for creating something truly special.",
+        "button_label": "Read My Story",
+        "button_url": "/pages/about"
+      }
+    },
+    "gift_cta": {
+      "type": "gift-card-cta",
+      "settings": {
+        "subtitle": "The Perfect Gift",
+        "heading": "Gift Cards Available",
+        "text": "Not sure what to choose? Let them pick their own handcrafted treasure with a Lua Mae gift card.",
+        "button_label": "Shop Gift Cards",
+        "button_url": "/collections/gift-cards"
+      }
+    }
+  },
+  "order": ["hero", "categories", "featured_products", "about_teaser", "gift_cta"]
+}

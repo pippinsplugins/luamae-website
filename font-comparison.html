@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lua Mae — Font Comparison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Caveat:wght@400;600;700&family=Dancing+Script:wght@400;600;700&family=Kalam:wght@400;700&family=Sacramento&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: #faf9f7;
+      color: #2c2c2c;
+      padding: 40px 24px;
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    h1 { font-family: 'Raleway', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #b8956a; margin-bottom: 40px; text-align: center; }
+
+    .font-card {
+      background: #fff;
+      border: 1px solid #e5e0d8;
+      padding: 48px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .font-meta {
+      border-right: 1px solid #e5e0d8;
+      padding-right: 40px;
+    }
+    .font-name {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b8956a;
+      margin-bottom: 8px;
+    }
+    .font-vibe {
+      font-size: 0.8rem;
+      color: #6b6560;
+      line-height: 1.5;
+    }
+
+    .font-samples {}
+    .sample-heading {
+      font-size: 3rem;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      color: #2c2c2c;
+    }
+    .sample-subheading {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #2c2c2c;
+    }
+    .sample-body {
+      font-size: 1.3rem;
+      line-height: 1.4;
+      color: #6b6560;
+    }
+    .sample-small {
+      font-size: 1rem;
+      margin-top: 8px;
+      color: #6b6560;
+    }
+
+    .font-caveat .sample-heading,
+    .font-caveat .sample-subheading,
+    .font-caveat .sample-body,
+    .font-caveat .sample-small { font-family: 'Caveat', cursive; font-weight: 600; }
+
+    .font-dancing .sample-heading,
+    .font-dancing .sample-subheading,
+    .font-dancing .sample-body,
+    .font-dancing .sample-small { font-family: 'Dancing Script', cursive; font-weight: 600; }
+
+    .font-kalam .sample-heading,
+    .font-kalam .sample-subheading,
+    .font-kalam .sample-body,
+    .font-kalam .sample-small { font-family: 'Kalam', cursive; font-weight: 400; }
+
+    .font-amatic .sample-heading,
+    .font-amatic .sample-subheading,
+    .font-amatic .sample-body,
+    .font-amatic .sample-small { font-family: 'Amatic SC', cursive; font-weight: 700; }
+    .font-amatic .sample-heading { font-size: 3.6rem; }
+    .font-amatic .sample-subheading { font-size: 2.4rem; }
+    .font-amatic .sample-body { font-size: 1.5rem; }
+
+    .font-sacramento .sample-heading,
+    .font-sacramento .sample-subheading,
+    .font-sacramento .sample-body,
+    .font-sacramento .sample-small { font-family: 'Sacramento', cursive; font-weight: 400; }
+    .font-sacramento .sample-heading { font-size: 3.6rem; }
+    .font-sacramento .sample-subheading { font-size: 2.4rem; }
+
+    .current-badge {
+      display: inline-block;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: #b8956a;
+      color: #fff;
+      padding: 3px 8px;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .font-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 32px;
+      }
+      .font-meta {
+        border-right: none;
+        border-bottom: 1px solid #e5e0d8;
+        padding-right: 0;
+        padding-bottom: 20px;
+      }
+      .sample-heading { font-size: 2.2rem; }
+      .sample-subheading { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Lua Mae Jewelry — Font Comparison</h1>
+
+    <!-- Caveat -->
+    <div class="font-card font-caveat">
+      <div class="font-meta">
+        <div class="current-badge">Current</div>
+        <div class="font-name">Caveat</div>
+        <div class="font-vibe">Natural handwriting. Warm and approachable, like a note from a friend. Very legible at all sizes.</div>
+      </div>
+      <div class="font-samples">
+        <div class="sample-heading">Artisan Jewelry for Every Story</div>
+        <div class="sample-subheading">Handcrafted with Love</div>
+        <div class="sample-body">Golden Vine Necklace — $128</div>
+        <div class="sample-small">Made by Hand, Inspired by Nature</div>
+      </div>
+    </div>
+
+    <!-- Dancing Script -->
+    <div class="font-card font-dancing">
+      <div class="font-meta">
+        <div class="font-name">Dancing Script</div>
+        <div class="font-vibe">Elegant flowing cursive. More formal and refined. Great for a high-end artisan brand.</div>
+      </div>
+      <div class="font-samples">
+        <div class="sample-heading">Artisan Jewelry for Every Story</div>
+        <div class="sample-subheading">Handcrafted with Love</div>
+        <div class="sample-body">Golden Vine Necklace — $128</div>
+        <div class="sample-small">Made by Hand, Inspired by Nature</div>
+      </div>
+    </div>
+
+    <!-- Kalam -->
+    <div class="font-card font-kalam">
+      <div class="font-meta">
+        <div class="font-name">Kalam</div>
+        <div class="font-vibe">Casual marker-pen feel. Authentic and grounded. Feels like handwritten labels in a craft studio.</div>
+      </div>
+      <div class="font-samples">
+        <div class="sample-heading">Artisan Jewelry for Every Story</div>
+        <div class="sample-subheading">Handcrafted with Love</div>
+        <div class="sample-body">Golden Vine Necklace — $128</div>
+        <div class="sample-small">Made by Hand, Inspired by Nature</div>
+      </div>
+    </div>
+
+    <!-- Amatic SC -->
+    <div class="font-card font-amatic">
+      <div class="font-meta">
+        <div class="font-name">Amatic SC</div>
+        <div class="font-vibe">Tall, narrow, hand-drawn capitals. Bold and artsy. Strong market/craft-fair energy.</div>
+      </div>
+      <div class="font-samples">
+        <div class="sample-heading">Artisan Jewelry for Every Story</div>
+        <div class="sample-subheading">Handcrafted with Love</div>
+        <div class="sample-body">Golden Vine Necklace — $128</div>
+        <div class="sample-small">Made by Hand, Inspired by Nature</div>
+      </div>
+    </div>
+
+    <!-- Sacramento -->
+    <div class="font-card font-sacramento">
+      <div class="font-meta">
+        <div class="font-name">Sacramento</div>
+        <div class="font-vibe">Thin, delicate script. Very feminine and elegant. Best for headlines only — less legible at small sizes.</div>
+      </div>
+      <div class="font-samples">
+        <div class="sample-heading">Artisan Jewelry for Every Story</div>
+        <div class="sample-subheading">Handcrafted with Love</div>
+        <div class="sample-body">Golden Vine Necklace — $128</div>
+        <div class="sample-small">Made by Hand, Inspired by Nature</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

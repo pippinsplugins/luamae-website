@@ -1,0 +1,64 @@
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="container">
+    {%- if section.blocks.size > 0 -%}
+      <div class="gallery-grid" id="galleryGrid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'image' and block.settings.image != blank -%}
+            <div class="gallery-item" onclick="openLightbox({{ forloop.index0 }})" {{ block.shopify_attributes }}>
+              {{ block.settings.image | image_url: width: 800 | image_tag: alt: block.settings.alt, loading: 'lazy' }}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="gallery-grid">
+        {%- for i in (1..6) -%}
+          <div class="gallery-item">
+            {% render 'placeholder-image', aspect: '4/3', label: 'Gallery image' %}
+          </div>
+        {%- endfor -%}
+      </div>
+      <p style="text-align: center; color: var(--color-text-light); margin-top: 32px;">Add images in the theme editor to build your portfolio gallery.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightbox">
+  <div class="lightbox-content">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <button class="lightbox-nav lightbox-prev" onclick="prevLightbox()">&#8249;</button>
+    <img id="lightboxImage" src="" alt="Portfolio image">
+    <button class="lightbox-nav lightbox-next" onclick="nextLightbox()">&#8250;</button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Portfolio Gallery",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Portfolio Gallery"
+    }
+  ]
+}
+{% endschema %}

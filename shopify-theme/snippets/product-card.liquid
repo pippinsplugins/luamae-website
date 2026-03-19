@@ -1,0 +1,19 @@
+{%- comment -%}
+  Renders a product card.
+  Accepts:
+  - product: {Object} Shopify product
+{%- endcomment -%}
+
+<a href="{{ product.url }}" class="product-card">
+  <div class="product-card-image">
+    {%- if product.featured_image != blank -%}
+      {{ product.featured_image | image_url: width: 600 | image_tag: alt: product.title, loading: 'lazy' }}
+    {%- else -%}
+      {% render 'placeholder-image', aspect: '1/1', label: product.title %}
+    {%- endif -%}
+  </div>
+  <div class="product-card-info">
+    <h4>{{ product.title }}</h4>
+    <p class="price">{{ product.price | money }}</p>
+  </div>
+</a>

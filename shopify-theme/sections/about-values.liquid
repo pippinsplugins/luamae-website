@@ -1,0 +1,67 @@
+<section class="about-values" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="section-header">
+      {%- if section.settings.subtitle != blank -%}
+        <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="values-grid">
+      {%- for block in section.blocks -%}
+        <div class="value-item" {{ block.shopify_attributes }}>
+          <h4>{{ block.settings.title }}</h4>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Values Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "What I Believe In"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "My Craft, My Values"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Value"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Values Grid",
+      "blocks": [
+        { "type": "value", "settings": { "title": "Handmade with Intention", "text": "Every piece is made by hand in my studio. No mass production, no shortcuts — just careful, thoughtful craftsmanship." } },
+        { "type": "value", "settings": { "title": "Quality Materials", "text": "I use high-quality gold-filled wire, sterling silver, and ethically sourced gemstones." } },
+        { "type": "value", "settings": { "title": "One of a Kind", "text": "Because each piece is handmade, no two are exactly alike. The slight variations are what make your jewelry uniquely yours." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "subtitle": "Get in Touch",
+        "heading": "Custom Commissions",
+        "text": "Have a special piece in mind? I'd love to hear about your vision. Whether it's an engagement ring, a meaningful gift, or something uniquely you — let's create it together.",
+        "show_social": true
+      },
+      "blocks": {
+        "how": {
+          "type": "info_item",
+          "settings": {
+            "title": "How It Works",
+            "text": "Fill out the form with your idea. I'll get back to you within 2–3 business days to discuss details, pricing, and timeline. Custom pieces typically take 2–4 weeks to complete."
+          }
+        },
+        "email": {
+          "type": "info_item",
+          "settings": {
+            "title": "Email",
+            "text": "hello@luamaejewelry.com"
+          }
+        }
+      },
+      "block_order": ["how", "email"]
+    }
+  },
+  "order": ["contact"]
+}

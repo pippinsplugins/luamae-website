@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Orders — Lua Mae Jewelry</title>
+  <meta name="description" content="Commission a custom piece of handcrafted jewelry from Lua Mae. Get in touch to discuss your vision.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Lua Mae" style="height: 40px;">
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" class="active">Custom Orders</a></li>
+        </ul>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Info Side -->
+        <div class="contact-info">
+          <p class="section-subtitle">Get in Touch</p>
+          <h1>Custom Commissions</h1>
+          <p>Have a special piece in mind? I'd love to hear about your vision. Whether it's an engagement ring, a meaningful gift, or something uniquely you — let's create it together.</p>
+
+          <div class="contact-detail">
+            <h4>How It Works</h4>
+            <p>Fill out the form with your idea. I'll get back to you within 2–3 business days to discuss details, pricing, and timeline. Custom pieces typically take 2–4 weeks to complete.</p>
+          </div>
+
+          <div class="contact-detail">
+            <h4>Email</h4>
+            <p><a href="mailto:hello@luamaejewelry.com">hello@luamaejewelry.com</a></p>
+          </div>
+
+          <div class="contact-detail">
+            <h4>Follow Along</h4>
+            <div class="social-links" style="margin-top: 8px;">
+              <a href="#" aria-label="Instagram" style="border-color: var(--color-border); color: var(--color-text-light);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <circle cx="12" cy="12" r="5"/>
+                  <circle cx="17.5" cy="6.5" r="1"/>
+                </svg>
+              </a>
+              <a href="#" aria-label="Facebook" style="border-color: var(--color-border); color: var(--color-text-light);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Side -->
+        <div class="contact-form-wrap">
+          <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Full name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+            <label for="type">What Are You Looking For?</label>
+            <select id="type" name="type">
+              <option value="" disabled selected>Select a category</option>
+              <option value="necklace">Custom Necklace</option>
+              <option value="earrings">Custom Earrings</option>
+              <option value="ring">Custom Ring</option>
+              <option value="bracelet">Custom Bracelet</option>
+              <option value="other">Something Else</option>
+            </select>
+
+            <label for="budget">Budget Range</label>
+            <select id="budget" name="budget">
+              <option value="" disabled selected>Select a range</option>
+              <option value="under-100">Under $100</option>
+              <option value="100-200">$100 – $200</option>
+              <option value="200-500">$200 – $500</option>
+              <option value="500+">$500+</option>
+            </select>
+
+            <label for="message">Tell Me About Your Vision</label>
+            <textarea id="message" name="message" placeholder="Describe the piece you have in mind — materials, style, occasion, inspiration..." required></textarea>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="images/logo-light.png" alt="Lua Mae" style="height: 36px;">
+          </a>
+          <p>Handcrafted artisan jewelry, made with love and intention. Each piece tells a story.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="17.5" cy="6.5" r="1"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Shop</h4>
+          <a href="shop.html?category=necklaces">Necklaces</a>
+          <a href="shop.html?category=earrings">Earrings</a>
+          <a href="shop.html?category=rings">Rings</a>
+          <a href="shop.html?category=bracelets">Bracelets</a>
+          <a href="shop.html?category=gift-cards">Gift Cards</a>
+        </div>
+        <div class="footer-links">
+          <h4>More</h4>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Custom Orders</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Lua Mae Jewelry. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

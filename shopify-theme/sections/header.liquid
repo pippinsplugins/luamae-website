@@ -1,0 +1,73 @@
+{%- liquid
+  assign logo = section.settings.logo
+  assign logo_light = section.settings.logo_light
+-%}
+
+<header class="site-header" data-section-id="{{ section.id }}">
+  <div class="header-inner">
+    <a href="{{ routes.root_url }}" class="logo">
+      {%- if logo != blank -%}
+        {{ logo | image_url: height: 80 | image_tag: alt: shop.name, class: 'logo-img', loading: 'eager' }}
+      {%- else -%}
+        <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" class="logo-img" style="height: 40px;" loading="eager">
+      {%- endif -%}
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        {%- if section.settings.menu.links.size > 0 -%}
+          {%- for link in section.settings.menu.links -%}
+            <li>
+              <a href="{{ link.url }}"{% if link.active %} class="active"{% endif %}>
+                {{ link.title }}
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <li><a href="{{ routes.root_url }}"{% if request.path == '/' %} class="active"{% endif %}>Home</a></li>
+          <li><a href="{{ routes.all_products_collection_url }}"{% if request.path contains '/collections' %} class="active"{% endif %}>Shop</a></li>
+          {%- if pages['portfolio'] -%}
+            <li><a href="{{ pages['portfolio'].url }}"{% if page.handle == 'portfolio' %} class="active"{% endif %}>Portfolio</a></li>
+          {%- endif -%}
+          {%- if pages['about'] -%}
+            <li><a href="{{ pages['about'].url }}"{% if page.handle == 'about' %} class="active"{% endif %}>About</a></li>
+          {%- endif -%}
+          {%- if pages['contact'] -%}
+            <li><a href="{{ pages['contact'].url }}"{% if page.handle == 'contact' %} class="active"{% endif %}>Custom Orders</a></li>
+          {%- endif -%}
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo (dark, for light backgrounds)"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_light",
+      "label": "Logo (light, for dark backgrounds)"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Navigation menu"
+    }
+  ]
+}
+{% endschema %}

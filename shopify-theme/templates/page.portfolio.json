@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "banner": {
+      "type": "hero-banner",
+      "settings": {
+        "subtitle": "The Work",
+        "heading": "Portfolio",
+        "text": "A curated collection of my favorite handcrafted pieces.",
+        "compact": true
+      }
+    },
+    "gallery": {
+      "type": "portfolio-gallery",
+      "settings": {},
+      "blocks": {},
+      "block_order": []
+    },
+    "cta": {
+      "type": "gift-card-cta",
+      "settings": {
+        "subtitle": "Something Special in Mind?",
+        "heading": "Commission a Custom Piece",
+        "text": "I love bringing ideas to life. Get in touch to discuss your vision for a one-of-a-kind piece.",
+        "button_label": "Start a Conversation",
+        "button_url": "/pages/contact"
+      }
+    }
+  },
+  "order": ["banner", "gallery", "cta"]
+}

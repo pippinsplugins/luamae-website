@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "banner": {
+      "type": "hero-banner",
+      "settings": {
+        "heading": "All Collections",
+        "compact": true
+      }
+    },
+    "main": {
+      "type": "main-list-collections",
+      "settings": {}
+    }
+  },
+  "order": ["banner", "main"]
+}

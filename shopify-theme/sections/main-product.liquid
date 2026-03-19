@@ -1,0 +1,86 @@
+<div class="product-detail" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="product-detail-grid">
+
+      <!-- Gallery -->
+      <div class="product-gallery">
+        <div class="product-gallery-main">
+          {%- assign featured_image = product.selected_or_first_available_variant.featured_image | default: product.featured_image -%}
+          {%- if featured_image != blank -%}
+            <img id="mainImage" src="{{ featured_image | image_url: width: 1200 }}" alt="{{ featured_image.alt | escape | default: product.title }}">
+          {%- else -%}
+            {% render 'placeholder-image', aspect: '1/1', label: product.title %}
+          {%- endif -%}
+        </div>
+        {%- if product.images.size > 1 -%}
+          <div class="product-gallery-thumbs">
+            {%- for image in product.images -%}
+              <div class="thumb{% if forloop.first %} active{% endif %}" onclick="changeImage(this, '{{ image | image_url: width: 1200 }}')">
+                <img src="{{ image | image_url: width: 160 }}" alt="{{ image.alt | escape | default: product.title }}">
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info">
+        {%- if product.collections.size > 0 -%}
+          <p class="section-subtitle">{{ product.collections.first.title }}</p>
+        {%- endif -%}
+        <h1>{{ product.title }}</h1>
+        <p class="price">{{ product.price | money }}</p>
+
+        <div class="description">
+          {{ product.description }}
+        </div>
+
+        {%- form 'product', product -%}
+          {%- if product.variants.size > 1 -%}
+            <div class="product-variants" style="margin-bottom: 24px;">
+              {%- for option in product.options_with_values -%}
+                <label for="option-{{ forloop.index }}" style="display:block; font-size:0.75rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:6px;">{{ option.name }}</label>
+                <select name="id" id="option-{{ forloop.index }}" style="width:100%; padding:12px 16px; border:1.5px solid var(--color-border); background:var(--color-white); font-family:var(--font-sans); font-size:0.95rem; margin-bottom:16px;">
+                  {%- for variant in product.variants -%}
+                    <option value="{{ variant.id }}"{% if variant == product.selected_or_first_available_variant %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>
+                      {{ variant.title }} — {{ variant.price | money }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              {%- endfor -%}
+            </div>
+          {%- else -%}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          {%- endif -%}
+
+          <div class="product-actions">
+            <button type="submit" class="btn btn-primary"{% unless product.available %} disabled{% endunless %}>
+              {%- if product.available -%}
+                Add to Cart
+              {%- else -%}
+                Sold Out
+              {%- endif -%}
+            </button>
+            <button type="button" class="drop-hint-btn" onclick="openHintModal()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+              Drop a Hint
+            </button>
+          </div>
+        {%- endform -%}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Drop a Hint Modal -->
+{% render 'drop-hint-modal', product: product %}
+
+{% schema %}
+{
+  "name": "Product Detail",
+  "tag": "section"
+}
+{% endschema %}

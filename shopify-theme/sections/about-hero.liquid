@@ -1,0 +1,56 @@
+<section class="about-hero" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 800 | image_tag: alt: section.settings.heading, loading: 'eager' }}
+        {%- else -%}
+          {% render 'placeholder-image', aspect: '3/4', label: 'Portrait' %}
+        {%- endif -%}
+      </div>
+      <div class="about-text">
+        {%- if section.settings.subtitle != blank -%}
+          <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+        <h1>{{ section.settings.heading }}</h1>
+        {{ section.settings.text }}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Portrait image"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "The Artist"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Hello, I'm Lua Mae"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Bio text",
+      "default": "<p>I'm a jewelry artist and maker, creating handcrafted pieces from my studio. What started as a love for working with my hands has grown into a passion for designing jewelry that feels personal, meaningful, and made to last.</p><p>Every piece I create begins as an idea — often inspired by nature, organic forms, and the beauty found in imperfection.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Hero"
+    }
+  ]
+}
+{% endschema %}

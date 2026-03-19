@@ -1,0 +1,19 @@
+{
+  "general": {
+    "shop_name": "Lua Mae Jewelry"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "drop_hint": "Drop a Hint"
+    }
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty.",
+    "continue_shopping": "Continue Shopping",
+    "checkout": "Checkout",
+    "update": "Update Cart"
+  }
+}

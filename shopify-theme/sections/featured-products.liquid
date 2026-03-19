@@ -1,0 +1,80 @@
+{%- liquid
+  assign collection = section.settings.collection
+-%}
+
+<section class="section" style="background-color: var(--color-bg-alt);" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="section-header">
+      {%- if section.settings.subtitle != blank -%}
+        <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="products-grid">
+      {%- if collection != blank and collection.products.size > 0 -%}
+        {%- for product in collection.products limit: section.settings.limit -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Show all products as fallback when no collection selected {%- endcomment -%}
+        {%- assign all_products_col = collections['all'] -%}
+        {%- if all_products_col and all_products_col.products.size > 0 -%}
+          {%- for product in all_products_col.products limit: section.settings.limit -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..4) -%}
+            <div class="product-card">
+              <div class="product-card-image">
+                {% render 'placeholder-image', aspect: '1/1', label: 'Product' %}
+              </div>
+              <div class="product-card-info">
+                <h4>Coming Soon</h4>
+                <p class="price">&nbsp;</p>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Latest Creations"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products"
+    }
+  ]
+}
+{% endschema %}
